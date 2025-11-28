@@ -1,0 +1,30 @@
+html,
+body {
+    max-width: 100vw;
+    overflow-x: hidden;
+    height: 100%;
+}
+
+body {
+    color: var(--light);
+    background: var(--black);
+    font-family: var(--font-caveat), sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--purple) transparent;
+}
+
+button {
+    background-color: transparent;
+    border: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}

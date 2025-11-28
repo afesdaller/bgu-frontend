@@ -1,0 +1,14 @@
+@mixin responsive-margin(
+    $property: margin,
+    $min,
+    $max,
+    $vw-min: 320px,
+    $vw-max: 1200px
+) {
+    $preferred: calc(
+        #{$min} + (#{$max} - #{$min}) * ((100vw - #{$vw-min}) /
+                    (#{$vw-max} - #{$vw-min}))
+    );
+
+    #{$property}: clamp(#{$min}, #{$preferred}, #{$max});
+}
