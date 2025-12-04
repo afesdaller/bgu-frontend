@@ -12,3 +12,12 @@
 
     #{$property}: clamp(#{$min}, #{$preferred}, #{$max});
 }
+
+@mixin set-gradient-text($leftColor, $rightColor) {
+    width: fit-content;
+    background: linear-gradient(90deg, $leftColor, $rightColor);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}

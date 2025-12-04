@@ -7,6 +7,10 @@ import styles from "./layout.module.scss";
 import NavMenu from "./NavMenu";
 import NavMenuContent from "./NavMenuContent";
 import { ReduxProvider } from "./ReduxProvider";
+import AuthorizationPopUp from "@/components/popups/authorization/AuthorizationPopUp";
+import AuthChecker from "@/components/tehnical/AuthChecker";
+import Loader from "./Loader";
+import UserNamePopUp from "@/components/popups/authorization/UserNamePopUp";
 
 const caveat = Caveat({
     subsets: ["latin"],
@@ -34,6 +38,14 @@ export default function RootLayout({
             <body className={`${caveat.className} ${lobster.className}`}>
                 <ReduxProvider>
                     <div className={styles.wrapper}>
+                        {/* technical */}
+                        <AuthChecker />
+                        {/* technical end */}
+                        {/* pop-up */}
+                        <AuthorizationPopUp />
+                        <UserNamePopUp />
+                        {/* pop-up end */}
+                        <Loader />
                         <Header />
                         <NavMenu>
                             <NavMenuContent />

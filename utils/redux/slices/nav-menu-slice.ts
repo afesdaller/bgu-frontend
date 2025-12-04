@@ -8,16 +8,16 @@ const initialState: NavMenuState = {
     isOpen: false,
 };
 
-const navMenuState = createSlice({
+const navMenuSlice = createSlice({
     name: "NavMenuSlice",
     initialState,
     reducers: {
-        setIsOpen: (state, action: PayloadAction<boolean>) => {
+        setNavMenuIsOpen: (state, action: PayloadAction<boolean>) => {
             state.isOpen = action.payload;
             return state;
         },
     },
 });
 
-export const { setIsOpen } = navMenuState.actions;
-export default navMenuState.reducer;
+export const { setNavMenuIsOpen } = navMenuSlice.actions;
+export default navMenuSlice.reducer;

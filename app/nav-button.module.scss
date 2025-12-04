@@ -1,3 +1,4 @@
+@use "../styles/index.scss" as *;
 .btn {
     display: flex;
     padding: 8px 20px;
@@ -14,9 +15,5 @@
 .title {
     margin-left: 5px;
     font-weight: 400;
-    background: linear-gradient(90deg, var(--black), var(--purple));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    color: transparent;
+    @include set-gradient-text(var(--black), var(--purple));
 }

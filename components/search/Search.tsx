@@ -3,7 +3,7 @@ import { useState } from "react";
 import styles from "./search.module.scss";
 
 export default function Search() {
-    const [input, setInput] = useState<string>(" ");
+    const [input, setInput] = useState<string>("");
 
     return (
         <>
@@ -11,6 +11,7 @@ export default function Search() {
                 className={styles.search}
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
+                type="search"
             />
         </>
     );

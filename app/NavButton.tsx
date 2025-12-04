@@ -6,6 +6,7 @@ interface Props {
     title: string;
     prefixImg?: React.ReactNode;
 }
+
 export default function NavButton(props: Props) {
     return (
         <Link href={props.href} className={styles.btn}>

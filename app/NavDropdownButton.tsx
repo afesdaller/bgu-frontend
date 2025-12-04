@@ -13,6 +13,13 @@ interface Props {
 export default function MenuButtonDropdown(props: Props) {
     const childrenRef = useRef<HTMLDivElement>(null);
     const [isOpen, setIsOpen] = useState<boolean>(false);
+    const navMenuIsOpen = useAppSelector((state) => state.navMenu.isOpen);
+
+    useEffect(() => {
+        if (!navMenuIsOpen) {
+            Promise.resolve().then(() => setIsOpen(false));
+        }
+    }, [navMenuIsOpen]);
 
     useEffect(() => {
         const el = childrenRef.current;

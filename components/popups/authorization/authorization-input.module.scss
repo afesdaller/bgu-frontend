@@ -1,0 +1,36 @@
+@use "../../../styles/index.scss" as *;
+.container {
+    width: 80%;
+    margin-top: 20px;
+    position: relative;
+}
+
+.input {
+    width: 100%;
+    height: 40px;
+    border-radius: 10px;
+    font-size: 18px;
+    padding: 0 12px;
+    box-shadow: 0 0 10px var(--black);
+    &:focus {
+        box-shadow: 0 0 20px var(--black);
+    }
+}
+
+.title {
+    width: fit-content;
+    font-size: 14px;
+    font-weight: 400;
+    margin: 0 0 5px 5px;
+    user-select: none;
+    @include set-gradient-text(var(--black), var(--purple));
+}
+
+.error {
+    position: absolute;
+    left: 5px;
+    bottom: -16px;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 400;
+}

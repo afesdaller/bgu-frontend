@@ -1,8 +1,15 @@
 import { configureStore } from "@reduxjs/toolkit";
-import navMenuState from "./slices/nav-menu-slice";
+import navMenuSlice from "./slices/nav-menu-slice";
+import popUpSlice from "./slices/popup-clice";
+import loaderSlise from "./slices/loader-slice";
+import loginSlice from "./slices/login-slice";
+
 export const store = configureStore({
     reducer: {
-        navMenuState: navMenuState,
+        navMenu: navMenuSlice,
+        popUp: popUpSlice,
+        loader: loaderSlise,
+        login: loginSlice,
     },
 });
 

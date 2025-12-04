@@ -7,7 +7,8 @@ interface Props {
 }
 
 export default function NavMenu({ children }: Props) {
-    const navMenuIsOpen = useAppSelector((state) => state.navMenuState.isOpen);
+    const navMenuIsOpen = useAppSelector((state) => state.navMenu.isOpen);
+
     return (
         <div>
             <div
