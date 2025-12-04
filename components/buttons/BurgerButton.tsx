@@ -1,24 +1,24 @@
 "use client";
 import { useEffect } from "react";
 import styles from "./burger-button.module.scss";
-import { useAppDispatch, useAppSelector } from "@/utils/redux/redux-hooks";
-import { setNavMenuIsOpen } from "@/utils/redux/slices/nav-menu-slice";
+import { useAppSelector } from "@/utils/redux/redux-hooks";
 import { usePathname } from "next/navigation";
+import useNavMenu from "@/hooks/use-nav-menu";
 
 export default function BurgerButton() {
     const navMenuIsOpen = useAppSelector((state) => state.navMenu.isOpen);
-    const dispatch = useAppDispatch();
+    const { showNavMenu } = useNavMenu();
     const pathname = usePathname();
 
     useEffect(() => {
-        dispatch(setNavMenuIsOpen(false));
+        showNavMenu(false);
     }, [pathname]);
 
     return (
         <button
             className={styles.btn}
             onClick={() => {
-                dispatch(setNavMenuIsOpen(!navMenuIsOpen));
+                showNavMenu(!navMenuIsOpen);
             }}
         >
             <div

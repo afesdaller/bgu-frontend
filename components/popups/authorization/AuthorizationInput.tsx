@@ -1,5 +1,5 @@
 "use client";
-import { useState, ChangeEvent, useRef, useEffect } from "react";
+import { useState, ChangeEvent, useRef } from "react";
 import styles from "./authorization-input.module.scss";
 
 interface Props {
