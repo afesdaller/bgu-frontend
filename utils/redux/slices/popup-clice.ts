@@ -5,7 +5,7 @@ interface PopUpState {
 }
 
 const initialState: PopUpState = {
-    authorizationIsOpen: true,
+    authorizationIsOpen: false,
 };
 
 const popUpSlice = createSlice({

@@ -3,9 +3,26 @@ import handleApiError, {
     ErrorResponse,
     handleNotSuccessResponse,
 } from "../api-error-handler";
-import { PopUpTokenResponse, SuccessResponseType } from "./serviceTypes";
+import {
+    PopUpTokenResponse,
+    SuccessResponseType,
+    User,
+    UserResponse,
+} from "./serviceTypes";
 
 class UserService {
+    async getMe(): Promise<UserResponse | ErrorResponse> {
+        try {
+            const result = await api.get<User>(ENDPOINTS.me);
+            if (result.status === 200) {
+                return { user: result.data, typeResponse: "SUCCESS" };
+            }
+            return handleNotSuccessResponse(result);
+        } catch (e) {
+            return handleApiError(e);
+        }
+    }
+
     async checkPopUpToken(
         token: string,
         signal?: AbortSignal

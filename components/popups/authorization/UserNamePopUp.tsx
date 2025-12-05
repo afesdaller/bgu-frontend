@@ -8,6 +8,10 @@ import { useSearchParams } from "next/navigation";
 import userService from "@/api/services/userService";
 import authService from "@/api/services/authorizationService";
 import useAuthorization from "@/hooks/use-authorization";
+import toast from "react-hot-toast";
+import { ERROR_CODES, ERROR_MESSAGES } from "@/config/error";
+import CloseButton from "@/components/buttons/CloseButton";
+import usePopUp from "@/hooks/use-pop-up";
 
 export default function UserNamePopUp() {
     const [showPopUp, setShowPopUp] = useState<boolean>(false);
@@ -17,6 +21,7 @@ export default function UserNamePopUp() {
     });
     const searchParams = useSearchParams();
     const auth = useAuthorization();
+    const popUp = usePopUp();
 
     useEffect(() => {
         const token = searchParams.get(POP_UP_NAMES.enterName);
@@ -31,18 +36,41 @@ export default function UserNamePopUp() {
 
     async function handleRegistration() {
         if (name.validate) {
-            setShowPopUp(false);
             const response = await authService.googleRegistration(name.value);
             if (response.typeResponse === "SUCCESS") {
+                toast.success("Вітаємо! Реєстрація пройшла успішно");
                 auth.login(response.user);
+                setShowPopUp(false);
+            } else {
+                toast.error(ERROR_MESSAGES[response.data.code]);
+                if (
+                    response.data.code === ERROR_CODES.NOT_FOUND_GOOGLE_TMP_USER
+                ) {
+                    setShowPopUp(false);
+                    popUp.showAuthorizationPopUp(true);
+                }
             }
+        } else {
+            toast.error("Некоректні дані");
         }
+    }
+
+    function handleClose() {
+        toast.error(
+            "Не вдалось зареєструватися через Google, спробуйте ще раз"
+        );
+        setShowPopUp(false);
     }
 
     return (
         <div>
             {showPopUp && (
                 <div className={styles.popUp}>
+                    <CloseButton
+                        className={styles.closeBtn}
+                        onClick={handleClose}
+                        position={{ right: 20, top: 20 }}
+                    />
                     <p className={styles.title}>{"Введіть ім'я"}</p>
                     <AuthorizationInput
                         title="Ім'я"
@@ -51,8 +79,8 @@ export default function UserNamePopUp() {
                             minLength: CONSTANTS.minNameLength,
                             maxLingth: CONSTANTS.maxNameLength,
                             regex: {
-                                value: /^\S+(?:\s\S+)?$/,
-                                error: "Лише один пробіл дозволено між словами імені",
+                                value: /^[a-zA-Zа-яА-ЯёЁіїІЇєЄґҐ0-9]+(?:\s[a-zA-Zа-яА-ЯёЁіїІЇєЄґҐ0-9]+)?$/,
+                                error: "Допустимі символи: літери, цифри та один пробіл",
                             },
                             require: true,
                         }}

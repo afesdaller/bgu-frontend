@@ -1,5 +1,5 @@
 "use client";
-import authService from "@/api/services/authorizationService";
+import userService from "@/api/services/userService";
 import useAuthorization from "@/hooks/use-authorization";
 import useLoader from "@/hooks/use-loader";
 import { useEffect } from "react";
@@ -12,7 +12,7 @@ export default function AuthChecker() {
         if (auth.isLogined()) {
             return;
         }
-        authService.getMe().then((response) => {
+        userService.getMe().then((response) => {
             showLoader(false);
             if (response.typeResponse === "SUCCESS") {
                 auth.login(response.user);

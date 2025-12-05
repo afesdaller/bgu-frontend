@@ -2,12 +2,12 @@ import { User } from "@/api/services/serviceTypes";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 interface LoginState {
-    loginData: User | null;
+    user: User | null;
     isLogined: boolean;
 }
 
 const initialState: LoginState = {
-    loginData: null,
+    user: null,
     isLogined: false,
 };
 
@@ -16,13 +16,13 @@ const loginSlice = createSlice({
     initialState,
     reducers: {
         setLogin: (state, action: PayloadAction<User>) => {
-            state.loginData = action.payload;
+            state.user = action.payload;
             state.isLogined = true;
             return state;
         },
 
         setLogout: (state) => {
-            state.loginData = null;
+            state.user = null;
             state.isLogined = false;
             return state;
         },

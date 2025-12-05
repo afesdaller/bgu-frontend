@@ -41,7 +41,7 @@ export default function AuthorizationInput(props: Props) {
                 value.length < props.options.minLength
             ) {
                 setError(
-                    `${props.title} має бути більш ніж ${props.options.minLength} символов`
+                    `${props.title} має містити принаймні ${props.options.minLength} символів`
                 );
                 isError = true;
             }

@@ -11,6 +11,8 @@ import { motion } from "motion/react";
 import authService from "@/api/services/authorizationService";
 import useAuthorization from "@/hooks/use-authorization";
 import useLoader from "@/hooks/use-loader";
+import toast from "react-hot-toast";
+import { ERROR_MESSAGES } from "@/config/error";
 
 type RegistrationData = {
     name?: { value: string; validate: boolean };
@@ -43,11 +45,15 @@ export default function Registration(props: Props) {
                     data.password.value
                 );
                 if (response.typeResponse === "SUCCESS") {
+                    toast.success("Вітаємо! Реєстрація пройшла успішно");
                     auth.login(response.user);
                     popUp.showAuthorizationPopUp(false);
+                } else {
+                    toast.error(ERROR_MESSAGES[response.data.code]);
                 }
                 loader.showLoader(false);
             } else {
+                toast.error("Некоректні дані");
             }
         }
     }
@@ -62,6 +68,7 @@ export default function Registration(props: Props) {
         >
             <CloseButton
                 className={styles.closeBtn}
+                position={{ right: 20, top: 20 }}
                 onClick={() => popUp.showAuthorizationPopUp(false)}
             />
             <motion.button
@@ -79,8 +86,8 @@ export default function Registration(props: Props) {
                     minLength: CONSTANTS.minNameLength,
                     maxLingth: CONSTANTS.maxNameLength,
                     regex: {
-                        value: /^\S+(?:\s\S+)?$/,
-                        error: "Лише один пробіл дозволено між словами імені",
+                        value: /^[a-zA-Zа-яА-ЯёЁіїІЇєЄґҐ0-9]+(?:\s[a-zA-Zа-яА-ЯёЁіїІЇєЄґҐ0-9]+)?$/,
+                        error: "Допустимі символи: літери, цифри та один пробіл",
                     },
                     require: true,
                 }}
@@ -93,7 +100,7 @@ export default function Registration(props: Props) {
                 type="email"
                 options={{
                     regex: {
-                        value: /^\S+@\S+\.\S+$/,
+                        value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z]+\.[a-zA-Z]{2,6}$/,
                         error: "Будь ласка, введіть правильну електронну пошту",
                     },
                     require: true,

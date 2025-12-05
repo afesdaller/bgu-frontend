@@ -7,6 +7,7 @@ export const api = axios.create({
 });
 export const ENDPOINTS = {
     me: "/api/user/me",
+    logout: "/api/auth/logout",
     googleRegistration: "/api/auth/google-registration",
     googleLogin: `${API_URL}/api/auth/google-login`,
     emailLogin: "/api/auth/email-login",

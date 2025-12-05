@@ -1,6 +1,7 @@
 import { User } from "@/api/services/serviceTypes";
 import { useAppDispatch, useAppSelector } from "@/utils/redux/redux-hooks";
 import { setLogin, setLogout } from "@/utils/redux/slices/login-slice";
+import toast from "react-hot-toast";
 
 export default function useAuthorization() {
     const dispatch = useAppDispatch();
@@ -8,17 +9,21 @@ export default function useAuthorization() {
 
     const login = (user: User) => {
         dispatch(setLogin(user));
-        console.log("Logined");
+        toast.success(`Ласкаво просимо, ${user.name}!`);
     };
 
     const logout = () => {
         dispatch(setLogout());
-        console.log("Logout");
+        toast.success("Ви успішно вийшли, до зустрічі!");
     };
 
     const isLogined = () => {
         return loginState.isLogined;
     };
 
-    return { login, logout, isLogined };
+    const getUser = () => {
+        return loginState.user;
+    };
+
+    return { login, logout, isLogined, getUser };
 }

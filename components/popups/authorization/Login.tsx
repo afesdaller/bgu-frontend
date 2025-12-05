@@ -11,6 +11,8 @@ import CloseButton from "@/components/buttons/CloseButton";
 import usePopUp from "@/hooks/use-pop-up";
 import { motion } from "motion/react";
 import useLoader from "@/hooks/use-loader";
+import toast from "react-hot-toast";
+import { ERROR_MESSAGES } from "@/config/error";
 
 type LoginData = {
     email?: { value: string; validate: boolean };
@@ -37,8 +39,12 @@ export default function Login(props: Props) {
             if (response.typeResponse === "SUCCESS") {
                 auth.login(response.user);
                 popUp.showAuthorizationPopUp(false);
+            } else {
+                toast.error(ERROR_MESSAGES[response.data.code]);
             }
             loader.showLoader(false);
+        } else {
+            toast.error("Некоректні дані");
         }
     }
 
@@ -58,6 +64,7 @@ export default function Login(props: Props) {
             <CloseButton
                 className={styles.closeBtn}
                 onClick={() => popUp.showAuthorizationPopUp(false)}
+                position={{ right: 20, top: 20 }}
             />
             <p className={styles.title}>Вхід</p>
             <AuthorizationInput
@@ -65,7 +72,7 @@ export default function Login(props: Props) {
                 type="email"
                 options={{
                     regex: {
-                        value: /^\S+@\S+\.\S+$/,
+                        value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z]+\.[a-zA-Z]{2,6}$/,
                         error: "Будь ласка, введіть правильну електронну пошту",
                     },
                     require: true,

@@ -1,5 +1,6 @@
 export const ROUTES = {
     home: { href: "/", title: "Головна" },
+    profile: { href: "/profile", title: "Мій акаунт" },
     library: { href: "/library", title: "Бібліотека" },
     collections: { href: "/collections", title: "Добірки" },
     news: { href: "/news", title: "Новини" },

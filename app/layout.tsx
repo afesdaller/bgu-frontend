@@ -11,6 +11,8 @@ import AuthorizationPopUp from "@/components/popups/authorization/AuthorizationP
 import AuthChecker from "@/components/tehnical/AuthChecker";
 import Loader from "./Loader";
 import UserNamePopUp from "@/components/popups/authorization/UserNamePopUp";
+import { Toaster } from "react-hot-toast";
+import ToasterWithSettings from "@/components/popups/ToasterWithSettings";
 
 const caveat = Caveat({
     subsets: ["latin"],
@@ -44,6 +46,7 @@ export default function RootLayout({
                         {/* pop-up */}
                         <AuthorizationPopUp />
                         <UserNamePopUp />
+                        <ToasterWithSettings />
                         {/* pop-up end */}
                         <Loader />
                         <Header />
