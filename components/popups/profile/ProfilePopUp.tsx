@@ -11,6 +11,7 @@ import { ERROR_MESSAGES } from "@/config/error";
 import { usePathname, useRouter } from "next/navigation";
 import { ROUTES } from "@/config/routes";
 import { motion } from "motion/react";
+import { Role } from "@/api/services/serviceTypes";
 
 interface Props {
     onClose: () => void;
@@ -61,6 +62,11 @@ export default function ProfilePopUp(props: Props) {
         loader.showLoader(false);
     }
 
+    async function handleClickAdmin() {
+        props.onClose();
+        router.push(ROUTES.admin.href);
+    }
+
     if (user) {
         return (
             <motion.div
@@ -85,6 +91,13 @@ export default function ProfilePopUp(props: Props) {
                     onClick={handleClickProfile}
                     className={styles.btn}
                 />
+                {user.role.includes(Role.ADMIN) && (
+                    <GradientButton
+                        title={ROUTES.admin.title}
+                        onClick={handleClickAdmin}
+                        className={styles.btn}
+                    />
+                )}
                 <GradientButton
                     title="Вихід"
                     onClick={handleClickLogout}

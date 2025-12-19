@@ -5,7 +5,7 @@ import { useState } from "react";
 import usePopUp from "@/hooks/use-pop-up";
 import useAuthorization from "@/hooks/use-authorization";
 
-export default function ProfileIcon() {
+export default function ProfileButton() {
     const [showProfilePopUp, setShowProfilePopUp] = useState<boolean>(false);
     const popUp = usePopUp();
     const auth = useAuthorization();
@@ -21,7 +21,11 @@ export default function ProfileIcon() {
 
     return (
         <div>
-            <motion.button whileTap={{ scale: 0.95 }} onClick={handleOnClick}>
+            <motion.button
+                whileTap={{ scale: 0.95 }}
+                onClick={handleOnClick}
+                style={{ cursor: "pointer" }}
+            >
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
                     height="40px"

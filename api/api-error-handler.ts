@@ -15,10 +15,10 @@ export default function handleApiError(error: unknown): ErrorResponse {
             response.data = error.response.data;
             return response;
         }
-        console.error("Axios error data: undefined");
+        console.error(error.message);
         response.statusCode = 0;
         response.data.code = "ERROR";
-        response.data.message = "Axios error data: undefined";
+        response.data.message = error.message;
     } else if (error instanceof Error) {
         console.error("Error:", error.message);
         response.statusCode = 0;

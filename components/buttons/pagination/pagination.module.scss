@@ -1,0 +1,45 @@
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn {
+    width: 40px;
+    height: 40px;
+    margin: 5px;
+    cursor: pointer;
+    user-select: none;
+    background-color: var(--light);
+    border-radius: 100%;
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.5s;
+    &.disable {
+        background-color: var(--light-50);
+        transition: 0.5s;
+    }
+}
+
+.arrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    margin: 5px;
+    color: var(--light);
+    cursor: pointer;
+    user-select: none;
+    transition: 0.5s;
+    &.disable {
+        color: var(--light-50);
+        transition: 0.5s;
+    }
+}
+
+.disable {
+    pointer-events: none;
+}

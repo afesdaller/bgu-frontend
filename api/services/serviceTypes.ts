@@ -7,18 +7,23 @@ export type User = {
     name: string;
     email: string;
     role: Role[];
+    avatar: string | undefined;
     emailVerified: boolean;
-    createdAt: string;
+    isBanned: boolean;
+    createdAt: Date | undefined;
+    updatedAt: Date | undefined;
 };
 
 export type UserResponse = SuccessResponseType & {
     user: User;
 };
 
-export enum Role {
-    USER,
-    ADMIN,
-}
+export const Role = {
+    USER: "USER",
+    ADMIN: "ADMIN",
+} as const;
+
+export type Role = (typeof Role)[keyof typeof Role];
 
 export type SuccessResponseType = {
     typeResponse: "SUCCESS";

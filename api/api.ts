@@ -13,4 +13,5 @@ export const ENDPOINTS = {
     emailLogin: "/api/auth/email-login",
     emailRegistration: "/api/auth/email-registration",
     checkPopUpToken: "/api/user/check-pop-up-token",
+    verifyAdmin: "/api/admin/verify",
 };
